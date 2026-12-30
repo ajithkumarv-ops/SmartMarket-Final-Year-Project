@@ -2,11 +2,14 @@
 from fastapi import FastAPI
 from .database import engine, Base
 from . import models  # noqa: F401  (loads the table definitions)
+from .routers import shops
 
 app = FastAPI(title="SmartMarket API")
 
 # Creates any missing tables in PostgreSQL when the server starts
 Base.metadata.create_all(bind=engine)
+
+app.include_router(shops.router)
 
 @app.get("/")
 def home():

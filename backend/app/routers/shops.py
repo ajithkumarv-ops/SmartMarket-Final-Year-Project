@@ -1,4 +1,5 @@
-# Shop routes: sign-up for now, login and items later
+from ..schemas import ShopLogin, TokenOut
+from ..security import verify_password, create_token
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from ..database import get_db
@@ -28,3 +29,10 @@ def shop_signup(data: ShopSignup, db: Session = Depends(get_db)):
     db.commit()
     db.refresh(shop)
     return shop
+@router.post("/login", response_model=TokenOut)
+def shop_login(data: ShopLogin, db: Session = Depends(get_db)):
+    shop = db.query(Shop).filter(Shop.mobile == data.mobile).first()
+    # Same message for wrong mobile or wrong password, so attackers learn nothing
+    if not shop or not verify_password(data.password, shop.password_hash):
+        raise HTTPException(status_code=401, detail="Wrong mobile number or password")
+    return TokenOut(access_token=create_token(shop.id))

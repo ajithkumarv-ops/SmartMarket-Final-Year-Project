@@ -1,6 +1,7 @@
 # Shapes of the data sent to and from the API
 from pydantic import BaseModel
 
+
 class ShopSignup(BaseModel):
     shop_name: str
     location_text: str
@@ -11,6 +12,7 @@ class ShopSignup(BaseModel):
     password: str
     fssai_no: str | None = None
 
+
 class ShopOut(BaseModel):
     id: int
     shop_name: str
@@ -20,3 +22,13 @@ class ShopOut(BaseModel):
 
     class Config:
         from_attributes = True
+
+
+class ShopLogin(BaseModel):
+    mobile: str
+    password: str
+
+
+class TokenOut(BaseModel):
+    access_token: str
+    token_type: str = "bearer"

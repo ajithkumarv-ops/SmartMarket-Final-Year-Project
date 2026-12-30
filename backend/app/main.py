@@ -2,7 +2,7 @@
 from fastapi import FastAPI
 from .database import engine, Base
 from . import models  # noqa: F401  (loads the table definitions)
-from .routers import shops
+from .routers import shops, items
 
 app = FastAPI(title="SmartMarket API")
 
@@ -10,6 +10,8 @@ app = FastAPI(title="SmartMarket API")
 Base.metadata.create_all(bind=engine)
 
 app.include_router(shops.router)
+app.include_router(items.router)
+
 
 @app.get("/")
 def home():

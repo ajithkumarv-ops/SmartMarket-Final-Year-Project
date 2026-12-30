@@ -1,7 +1,12 @@
 # Entry point of the SmartMarket FastAPI backend
 from fastapi import FastAPI
+from .database import engine, Base
+from . import models  # noqa: F401  (loads the table definitions)
 
 app = FastAPI(title="SmartMarket API")
+
+# Creates any missing tables in PostgreSQL when the server starts
+Base.metadata.create_all(bind=engine)
 
 @app.get("/")
 def home():
